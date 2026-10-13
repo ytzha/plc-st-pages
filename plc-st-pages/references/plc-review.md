@@ -26,8 +26,8 @@
 ## 接口、内存与共享数据
 
 - FB 实例、命令和结果的写入归属清楚；新增同变量多处写入时检查是否冲突。跨任务或 HMI 更新的多字段/数组可能在处理途中变化，按需要采用当前工程已有的快照或握手机制；不默认“能读到”就是一致的一批数据。
-- 保留绝对地址、GVL作用域、RETAIN/PERSISTENT、结构字段顺序和类型。变更可能影响 HMI/通信/保持数据布局时明确指出；不要把布局变更夹带在命名整理中。
-- 库类型、FB 输入输出、Done/Error 字段以实际声明为准，不凭名称补参数或发明接口。新旧 CODESYS 文档差异不能靠套用最新 API 消除。
+- 保留绝对地址、全局作用域、RETAIN/PERSISTENT或平台对应的保持属性、结构字段顺序和类型。变更可能影响 HMI/通信/保持数据布局时明确指出；不要把布局变更夹带在命名整理中。
+- 库类型、FB 输入输出、Done/Error 字段以实际声明为准，不凭名称补参数或发明接口。厂商、编辑软件和库版本差异不能靠套用另一平台或最新版本API消除。
 
 ## 轴、输出与联锁
 
@@ -39,7 +39,7 @@
 
 静态自查至少覆盖本次触及的正常、边界及恢复路径，例如持续按钮输入、Done/Error、停止后重启、数组首末点、零分母；选择与任务相关的情况即可。实际编译、仿真、PLC和机器验证分别记录。此 Skill 的文本交付不自动操作设备。
 
-以下官方资料解释通用机制；页面描述的库/版本不证明 InoProShop 1.9.1.6 当前工程具有同样接口，也不要求新增库或隐式检查对象：
+以下CODESYS官方资料用于解释一种平台上的通用机制；页面描述的库/版本不证明用户目标PLC当前工程具有同样接口，也不要求新增库或隐式检查对象。涉及另一平台的具体语法或FB合约时查该平台实际声明及对应版本资料：
 
 - [标准 TON 的输入与复位语义](https://content.helpme-codesys.com/en/libs/Standard/3.5.15.0/Timer/TON.html)。
 - [CODESYS 边沿触发 FB 的一种握手模型](https://content.helpme-codesys.com/en/libs/Common%20Behaviour%20Model/Current/Common-Behaviour-Model/Edge-Triggered-Function-Blocks/fld-Edge-Triggered-Function-Blocks.html)；具体 FB 仍以真实接口为准。

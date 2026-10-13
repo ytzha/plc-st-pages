@@ -1,5 +1,5 @@
 interface:
-  display_name: "InoProShop ST 整页代码"
+  display_name: "PLC-st-pages"
   short_description: "按你的命名与排版习惯交付可整页复制粘贴的 ST 声明和实现代码"
 policy:
   allow_implicit_invocation: true

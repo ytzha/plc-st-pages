@@ -1,19 +1,21 @@
-# PLC ST Pages
+# PLC-st-pages
 
-个人 Codex Skill：按用户工程命名与排版习惯交付完整 ST 声明和实现页面，供直接复制粘贴。
+个人 Codex Skill：按目标PLC平台、编程软件与库版本，交付可整页复制粘贴的ST代码，并沿用用户的中英文命名、中文注释和紧凑公式布局。
 
-## 1.0 归档
+## 当前：1.1 开发基线
 
-`v1.0.0` 固定首版 `inoproshop-st-pages` 的原文快照，参考环境为 InoProShop 1.9.1.6。Skill 位于 `inoproshop-st-pages/`，包含入口、调用配置、布局示例和 PLC 编程自查；各文件 SHA-256 见 `release-manifest.json`。该标签对应版本不再修改。
+调用名：`$plc-st-pages`。Skill位于 `plc-st-pages/`，显示名为 `PLC-st-pages`。将此文件夹复制到个人Codex skills目录即可使用。
 
-已完成 Skill Creator 格式检查、五类离线代码交付试验和安装哈希核对。未执行目标 IDE 实际编译、PLC 下载或机器运行；归档版本不表示所有生成的程序已获得运行验证。
+默认声明和实现分区完整输出；编辑器以合并源码页为复制单位时给完整单页。Action、变量作用域、块头、访问前缀和FB接口按实际平台处理。新平台尚缺关键信息时先核实，不默认InoProShop或直接套另一平台接口。
 
-## 安装与使用
+新增英文声明默认中文用途注释，新页Tab缩进，公式约120显示列软换行，不逐运算符拆行。PLC自查覆盖扫描、触发、握手、恢复、单位、数值/数组/指针边界、共享数据与运动联锁。
 
-将对应版本的 Skill 文件夹放入个人 Codex skills 目录，并在程序任务中使用 `$inoproshop-st-pages`。默认交付回复中的完整代码页；已有声明和实现分别给出，Action 的局部变量放在所属 POU 声明区。
+已完成Skill格式检查和InoProShop分区Action、给定TIA SCL合并源码页、未知平台轴接口这三类离线交付试验；变量归属问题修正后已复测。这里的SCL试验只检查文本保留和交付结构，未运行TIA编译器。任何平台的实际编译和机器行为都须另行验证。
 
-## 1.1 开发方向
+版本信息及文件SHA-256见 `development-manifest.json`。当前是 `1.1.0-dev`，后续按真实程序任务继续开发，不代表正式1.1发布。
 
-后续使用 `develop/1.1` 分支，将调用名改为 `$plc-st-pages`、显示名改为 `PLC-st-pages`，并扩展为按目标 PLC 平台与软件版本选择语法和接口的通用 ST 工作流。1.1 在开发阶段，不修改 1.0 标签。
+## 固定的1.0归档
 
-仓库内容为 Skill 与版本记录。
+`v1.0.0` 标签及同名GitHub Release保留原 `inoproshop-st-pages` 四文件快照和ZIP下载包。1.0的文件清单存于 `releases/v1.0.0-manifest.json`，原调用名只属于该历史版本。1.1在独立分支演进，不修改1.0标签。
+
+仓库只保存Skill与版本记录。

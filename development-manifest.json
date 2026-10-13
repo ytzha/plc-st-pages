@@ -1,0 +1,31 @@
+{
+  "version": "1.1.0-dev",
+  "status": "development baseline; not a stable release",
+  "skill_id": "plc-st-pages",
+  "display_name": "PLC-st-pages",
+  "based_on_tag": "v1.0.0",
+  "based_on_commit": "1bb4c9fdc6e2ca368ce7e70eef21973b760bb106",
+  "branch": "develop/1.1",
+  "files_sha256": {
+    "SKILL.md": "7589a3145d999a930512219857e69364fc76a2fbde68e551b39b562647c95d3f",
+    "agents/openai.yaml": "8b2a50eed203b992afed7b067562b17e172a9355403afcda992665f99a69b33d",
+    "references/style-examples.md": "f226bfede99bdcdb7dbe7548de96ef311b0b116b07155639757baa6ece13a2a5",
+    "references/plc-review.md": "21bd74395c31b73be98ccae97362c8103eae61f62eeafdd160966f36f7c02b9e"
+  },
+  "changes": [
+    "Generic PLC ST scope with target platform/version discovery",
+    "Editor-specific split or combined complete-page delivery",
+    "Preserved user naming and compact formula layout",
+    "Explicit variable ownership and new-versus-existing source requirements"
+  ],
+  "validation": {
+    "skill_creator_format": "passed",
+    "offline_delivery_scenarios": [
+      "InoProShop Action and parent declarations",
+      "TIA Portal combined SCL source",
+      "Unknown-platform motion interface handling"
+    ],
+    "variable_ownership_retest": "passed",
+    "actual_target_compilation": "not performed"
+  }
+}
