@@ -1,10 +1,10 @@
 {
-  "version": "1.1.0-dev",
+  "version": "1.1.0",
   "skill_id": "plc-st-pages",
   "display_name": "PLC-st-pages",
-  "updated_at_utc": "2026-10-13T03:15:10+00:00",
+  "updated_at_utc": "2026-10-13T03:29:54+00:00",
   "files_sha256": {
-    "SKILL.md": "ba1ab785a09bb6d3e147cb205290cd257da5938f87c43fb19d38e95f56dad4f4",
+    "SKILL.md": "d147b5d4424535246221569b3f7ee6963baa6d2bc774dd4bba452d1822540131",
     "agents/openai.yaml": "a2a7003b1a30e2b42ec95f36a8cf3a4911f26eae7b16c7f4608c12513c7ef962",
     "references/c-simulation.md": "648f249d507d848c0fbdbc01d54817b50c35d29f0d833a03ebd14e667c59c935",
     "references/plc-review.md": "90c9c484143e2f65446fe23e476dbd709a9cf39ceb3144117ff37c85d782a982",
@@ -64,7 +64,7 @@
     "real_user_page_trial": "pending",
     "independence": "Reuses pinned real independent-context fixture provenance; no new readback is claimed on reruns."
   },
-  "status": "development version; no stable 1.1 release",
+  "status": "released development snapshot (prerelease)",
   "based_on_tag": "v1.0.0",
   "based_on_commit": "1bb4c9fdc6e2ca368ce7e70eef21973b760bb106",
   "branch": "develop/1.1",
@@ -73,5 +73,7 @@
     "Virtual scan clock, persistent FB helpers and direct call order/parameter observation",
     "Actual MSVC C17 runner with strict warnings, dependency hashes, per-scan comparison and current-report gate",
     "Pinned generic positive/mutated-ST fixtures and reproducible negative acceptance suite"
-  ]
+  ],
+  "release_tag": "v1.1.0",
+  "prerelease": true
 }
