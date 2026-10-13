@@ -1,0 +1,7 @@
+**/__pycache__/
+**/.runs/
+**/latest-primary.json
+**/latest-final.json
+**/readback-proof.json
+simulation-artifacts/
+.codex-live/
