@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "date_Asia_Shanghai": "2026-10-13",
+  "skill_id": "inoproshop-st-pages",
+  "status": "archived first version",
+  "files_sha256": {
+    "SKILL.md": "632fdaa85c4152e2de6832b4032a39eb4e2d8cb7ca2d6408f58a2dcfd249b5e6",
+    "agents/openai.yaml": "5f2ff52974f9d251cad97ceea7aa220664e3b57f1f5843de98ca237c47d680b3",
+    "references/style-examples.md": "403270a5fc5c5fd8005b9495bb19293ccd49839e8ef0e763164d1fe6622ab403",
+    "references/plc-review.md": "1b7cc3eeb9b5aff8ffe5fb4fdde0de095d4dbe34788b0c3e17e1116f8425b1cb"
+  },
+  "validation": {
+    "skill_creator_format": "passed",
+    "offline_delivery_scenarios": 5,
+    "installation_hashes": "matched",
+    "target_ide_compile": "not performed",
+    "PLC_or_machine_test": "not performed"
+  },
+  "next_development_version": "1.1",
+  "next_skill_id": "plc-st-pages"
+}
