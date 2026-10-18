@@ -1,0 +1,17 @@
+{
+  "name": "ytzha-plc-tools",
+  "interface": {
+    "displayName": "PLC ST Pages"
+  },
+  "plugins": [
+    {
+      "name": "plc-st-pages",
+      "source": "./plugins/plc-st-pages",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

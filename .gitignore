@@ -5,3 +5,4 @@
 **/readback-proof.json
 simulation-artifacts/
 .codex-live/
+/dist/

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "plc-st-pages",
+  "version": "1.1.1-dev",
+  "description": "按工程风格交付完整PLC ST页面，以最少必要功能和接口满足需求；较大逻辑改动须实际C仿真及独立ST回读。",
+  "author": {
+    "name": "ytzha"
+  },
+  "repository": "https://github.com/ytzha/plc-st-pages",
+  "keywords": [
+    "PLC",
+    "ST",
+    "IEC 61131-3",
+    "simulation"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PLC-st-pages",
+        "shortDescription": "沿用工程风格和精简接口，交付完整ST页面",
+        "longDescription": "交付可整页覆盖的PLC ST源码。保留无关逻辑、既有接口和必要保护。较大逻辑改动采用C仿真与独立ST回读；当前C运行器依赖Windows/MSVC，条件不足时明确标记待验证。开发中。",
+        "developerName": "ytzha",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "请用PLC-st-pages修改下面的完整ST页面，保留无关逻辑，并先核实本次所需的仿真能力。"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "PLC-st-pages"
+  short_description: "较大逻辑先做 C 仿真并独立回读，按你的风格交付完整 ST 页面"
+policy:
+  allow_implicit_invocation: true

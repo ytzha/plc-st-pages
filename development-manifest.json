@@ -3,9 +3,9 @@
   "skill_id": "plc-st-pages",
   "display_name": "PLC-st-pages",
   "files_sha256": {
-    "SKILL.md": "c21e200ae06b4ff73ac4df5965b72130c35354341e60efddb20150154803e95c",
+    "SKILL.md": "67a84e854b0b73858fad605b3f8e2c3bfdbafabe93491315f7cc9be2e852fac5",
     "agents/openai.yaml": "a2a7003b1a30e2b42ec95f36a8cf3a4911f26eae7b16c7f4608c12513c7ef962",
-    "references/c-simulation.md": "2ea4736899c27a8a6b52b9629c712195e661d9b0577a7be35637fdc4bd1d831f",
+    "references/c-simulation.md": "ed634040448a4b2fefd84186f0abd1253962f1ff2c8f40a4765a45089f16d71e",
     "references/plc-review.md": "ee6c4d985f85fc3e56b1a0c139222f7bae4902c980bc251afd22338b14fc2805",
     "references/style-examples.md": "f226bfede99bdcdb7dbe7548de96ef311b0b116b07155639757baa6ece13a2a5",
     "scripts/run_acceptance.py": "cbeafda17444dc2ab1e4786a3b19da076b60d8017a801734c4356e2cc9d871df",
@@ -31,9 +31,10 @@
     "assets/c-simulation/negative/st-condition/readback_model.c": "99e3acebdd5d5f4128ebc662b29aa51b7fae534f80005c739145fe53353c39c7",
     "assets/c-simulation/negative/st-condition/st/controller_body.st": "6cb14c657173ecccb68666fa4288c1726b4fcbb20df4818e3e253f981b216500",
     "assets/c-simulation/negative/st-condition/st/controller_decl.st": "b8eefe18ae8d09349513b72526367ee2cf8fc1cdf894d47c81ae180b8edf7d7d",
-    "assets/c-simulation/negative/st-condition/st/numeric.st": "dad93a0a39198fad9a7ec2a11cec6486b9aa82fd2744856b59f4ff59c05fc785"
+    "assets/c-simulation/negative/st-condition/st/numeric.st": "dad93a0a39198fad9a7ec2a11cec6486b9aa82fd2744856b59f4ff59c05fc785",
+    "references/web-execution.md": "58894b145c4e1b6e4183013257c0e348131c5121288607b87af5e9bbac01e546"
   },
-  "file_count": 29,
+  "file_count": 30,
   "allow_implicit_invocation": true,
   "archived_1_0_unchanged": true,
   "old_xml_explicit_only": true,
@@ -71,7 +72,18 @@
     "skill_creator_format_date_Asia_Shanghai": "2026-10-18",
     "c_evidence_from_tag": "v1.1.0",
     "c_runtime_models_scenarios_unchanged": true,
-    "generic_c_acceptance_rerun": false
+    "generic_c_acceptance_rerun": false,
+    "chatgpt": {
+      "package": "passed offline JSON/layout, resources, hashes, ZIP and reproducible build checks",
+      "account_install": "not_performed",
+      "cloud_c_execution": "not_performed",
+      "independent_web_readback": "not_performed",
+      "c_runner_models_scenarios_unchanged": true,
+      "skill_creator_format": "passed",
+      "package_integrity_cases": 8,
+      "independent_offline_behavior_cases": 3,
+      "installed_source_plugin_files_equal": 30
+    }
   },
   "status": "development; unpublished",
   "based_on_tag": "v1.1.0",
@@ -82,7 +94,8 @@
     "C logic first, original-behavior regression, then independent final ST readback",
     "Virtual scan clock, persistent FB helpers and direct call order/parameter observation",
     "Actual MSVC C17 runner with strict warnings, dependency hashes, per-scan comparison and current-report gate",
-    "Pinned generic positive/mutated-ST fixtures and reproducible negative acceptance suite"
+    "Pinned generic positive/mutated-ST fixtures and reproducible negative acceptance suite",
+    "ChatGPT skill-only plugin generated from the same source; explicit execution capability checks; no cloud C backend added"
   ],
   "updated_date_Asia_Shanghai": "2026-10-18",
   "latest_release_tag": "v1.1.0",

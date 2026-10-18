@@ -42,6 +42,16 @@ C仿真与独立回读要求不变；测试日志、故障注入和观察字段�
 
 ## 安装
 
+### ChatGPT 网页版
+
+新增由同一份Skill生成的网页兼容插件包，仍为 **1.1.1-dev，开发中**。在网页通过Plugin Creator创建个人插件，或由工作区管理员从GitHub导入；没有创建入口时可使用同规则的ChatGPT项目资料。步骤见 [网页使用说明](chatgpt/README.md)，创建请求见 [创建文本](chatgpt/CREATE_IN_CHATGPT.md)。
+
+插件源在`plugins/plc-st-pages/`，目录清单在`.agents/plugins/marketplace.json`；从GitHub导入时须指定 **develop/1.1**，main仍为1.0归档。运行`python tools/build_chatgpt_package.py`生成ZIP，`--check`检查源文件、生成副本及ZIP一致。构建不安装账号插件，也不创建Release。
+
+网页先核实实际工具和文件访问能力；现有C运行器仍仅支持Windows/MSVC。没有执行环境或独立上下文时，明确交付待验证草稿，不宣称C仿真、独立回读或目标IDE编译通过。当前网页账号安装与执行验收尚未完成；详见 [执行环境边界](plc-st-pages/references/web-execution.md)。
+
+### 本地 Codex
+
 下载 Release 中的 plc-st-pages-v1.1.0.zip 并解压，将其中的 **plc-st-pages 文件夹**放入个人 Codex skills 目录。Windows 当前个人安装路径示例：
 
 ```text
