@@ -44,6 +44,8 @@ C仿真与独立回读要求不变；测试日志、故障注入和观察字段�
 
 ### ChatGPT 网页版
 
+已通过Plugin Creator在用户账号创建 **[PLC-st-pages 私有个人插件](https://chatgpt.com/plugins/plugins_6ad4c233acac8191a1737ccf8e09f838)**。已下载平台归档并核对30个Skill文件原始字节一致；安装状态和新聊天调用尚未确认。已有此插件时直接打开链接安装，不重复创建。账号插件标识与验证状态见 [记录](chatgpt/ACCOUNT_PLUGIN.json)。
+
 新增由同一份Skill生成的网页兼容插件包，仍为 **1.1.1-dev，开发中**。在网页通过Plugin Creator创建个人插件，或由工作区管理员从GitHub导入；没有创建入口时可使用同规则的ChatGPT项目资料。步骤见 [网页使用说明](chatgpt/README.md)，创建请求见 [创建文本](chatgpt/CREATE_IN_CHATGPT.md)。
 
 插件源在`plugins/plc-st-pages/`，目录清单在`.agents/plugins/marketplace.json`；从GitHub导入时须指定 **develop/1.1**，main仍为1.0归档。运行`python tools/build_chatgpt_package.py`生成ZIP，`--check`检查源文件、生成副本及ZIP一致。构建不安装账号插件，也不创建Release。

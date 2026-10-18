@@ -1,0 +1,19 @@
+{
+  "display_name": "PLC-st-pages",
+  "version": "1.1.1-dev",
+  "plugin_id": "plugins_6ad4c233acac8191a1737ccf8e09f838",
+  "plugin_url": "https://chatgpt.com/plugins/plugins_6ad4c233acac8191a1737ccf8e09f838",
+  "release_id": "pluginrel_6ad4c236098c81918fcb704ccfcf6b72",
+  "scope": "USER",
+  "discoverability": "PRIVATE",
+  "created_date": "2026-10-18",
+  "uploaded_zip_sha256": "937358513145ac3c665de612bb6e2d4e5377afdf4c4fe665673aaf3f402b7782",
+  "downloaded_platform_archive_sha256": "49939d1156bb128570f9e1277bc96db2e79285a84962095ddca5cb7d78754f7a",
+  "skill_files_verified_from_archive": 30,
+  "platform_stored_files": 37,
+  "platform_generated_compatibility_manifest": true,
+  "installation": "not_confirmed",
+  "web_invocation": "not_performed",
+  "cloud_c_execution": "not_performed",
+  "independent_web_readback": "not_performed"
+}

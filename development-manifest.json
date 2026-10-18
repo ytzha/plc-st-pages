@@ -75,14 +75,18 @@
     "generic_c_acceptance_rerun": false,
     "chatgpt": {
       "package": "passed offline JSON/layout, resources, hashes, ZIP and reproducible build checks",
-      "account_install": "not_performed",
+      "account_install": "not_confirmed",
       "cloud_c_execution": "not_performed",
       "independent_web_readback": "not_performed",
       "c_runner_models_scenarios_unchanged": true,
       "skill_creator_format": "passed",
       "package_integrity_cases": 8,
       "independent_offline_behavior_cases": 3,
-      "installed_source_plugin_files_equal": 30
+      "installed_source_plugin_files_equal": 30,
+      "account_create": "created_PRIVATE_USER",
+      "account_plugin_id": "plugins_6ad4c233acac8191a1737ccf8e09f838",
+      "account_release_id": "pluginrel_6ad4c236098c81918fcb704ccfcf6b72",
+      "cloud_archive_skill_file_hashes_matched": 30
     }
   },
   "status": "development; unpublished",
