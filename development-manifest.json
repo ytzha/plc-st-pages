@@ -1,5 +1,5 @@
 {
-  "version": "1.1.2-dev",
+  "version": "1.1.4-dev",
   "skill_id": "plc-st-pages",
   "display_name": "PLC-st-pages",
   "files_sha256": {
@@ -39,7 +39,7 @@
   "archived_1_0_unchanged": true,
   "old_xml_explicit_only": true,
   "validation": {
-    "skill_creator_format": "passed",
+    "skill_creator_format": "quick_validate_unavailable_missing_PyYAML; frontmatter_manually_checked",
     "c_backend": "Windows x64 MSVC 14.44.35207 / SDK 10.0.26100.0 / C17",
     "acceptance_invocations": 26,
     "primary_assertions": 55971,
@@ -75,7 +75,7 @@
     "generic_c_acceptance_rerun": false,
     "chatgpt": {
       "package": "passed offline JSON/layout, resources, hashes, ZIP and reproducible build checks",
-      "account_install": "confirmed_local_cache_1.1.2-dev",
+      "account_install": "confirmed_local_cache_1.1.3-dev",
       "cloud_c_execution": "not_performed",
       "independent_web_readback": "not_performed",
       "c_runner_models_scenarios_unchanged": true,
@@ -85,9 +85,9 @@
       "installed_source_plugin_files_equal": 30,
       "account_create": "created_PRIVATE_USER",
       "account_plugin_id": "plugins_6ad4c233acac8191a1737ccf8e09f838",
-      "account_release_id": "pluginrel_6ad85a502abc81919f4a29652790788b",
+      "account_release_id": "pluginrel_6ad860da30a48191acbcd83d011a4884",
       "cloud_archive_skill_file_hashes_matched": 30,
-      "cloud_changed_files_readback_equal": 6
+      "cloud_changed_files_readback_equal": 8
     },
     "direct_command_rules": {
       "status": "passed offline output review",
@@ -97,10 +97,19 @@
       "date_Asia_Shanghai": "2026-10-21",
       "cases": 6,
       "installed_source_repo_plugin_cache_files_equal": 30,
-      "plugin_updated": "1.1.2-dev",
+      "plugin_updated": "1.1.3-dev",
       "remote_changed_files_readback_equal": 6,
-      "remote_release_id": "pluginrel_6ad85a502abc81919f4a29652790788b",
+      "remote_release_id": "pluginrel_6ad860da30a48191acbcd83d011a4884",
       "independent_generator_final_status": "usage_limit_after_all_six_answers_written; parent_review_completed"
+    },
+    "done_timing_rule_update": {
+      "status": "added_to_local_skill_and_github_development_source",
+      "done_held_while_trigger_true": true,
+      "done_follows_trigger_false": true,
+      "one_scan_done_if_trigger_false_at_completion": true,
+      "external_function_blocks": "follow confirmed target-version contract",
+      "c_simulation": "not_performed",
+      "web_plugin_sync": "not_performed; wait for explicit user request"
     }
   },
   "status": "development; unpublished",
@@ -108,6 +117,8 @@
   "based_on_commit": "e519b77e9e48dd2aa29126f1124245ee973f7074",
   "branch": "develop/1.1",
   "changes": [
+    "FB DONE remains TRUE after completion while its trigger input remains TRUE; it follows the trigger low, or emits one scan when completion occurs with trigger already low; external FBs follow their confirmed contract",
+    "C simulation may be written, compiled or run only when the user explicitly requests it in the current task; otherwise deliver ST with static review",
     "Minimum required runtime functionality and public pins; necessary arithmetic, array and pointer protection retained; verification scaffolding stays local",
     "C logic first, original-behavior regression, then independent final ST readback",
     "Virtual scan clock, persistent FB helpers and direct call order/parameter observation",

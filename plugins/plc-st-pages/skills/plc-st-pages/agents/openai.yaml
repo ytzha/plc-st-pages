@@ -1,5 +1,5 @@
 interface:
   display_name: "PLC-st-pages"
-  short_description: "只实现明确需求，不附加门槛；英文变量中文注释，保留 C 仿真与整页交付"
+  short_description: "C仿真仅按当前任务明确要求；其余交付ST并静态核对"
 policy:
   allow_implicit_invocation: true

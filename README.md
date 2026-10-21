@@ -1,10 +1,10 @@
 # PLC-st-pages
 
-按目标 PLC 平台、软件与库版本编写 ST 程序，交付可全选覆盖的完整代码页。新增运行功能或较大逻辑改动，先实际运行 C 仿真，再独立回读最终 ST 逐扫描核对。
+按目标 PLC 平台、软件与库版本编写 ST 程序，交付可全选覆盖的完整代码页。只有用户在当前任务明确要求时才编写、编译或运行 C 仿真；否则按需求完成 ST 并静态核对。
 
 **当前发布：1.1（v1.1.0）｜状态：开发中。** GitHub Release 标记为 **Pre-release（预发布）**，用于试用和收集反馈。通用验收已完成，真实用户工程试用、目标 IDE 编译及机器验证仍待进行；发布不表示所有 PLC 平台均已兼容验证。
 
-**当前开发稿：1.1.2-dev｜开发中，无新GitHub Release。** 只实现明确需求，不擅加保护、诊断、联锁和运行门槛；默认英文变量与中文注释，命令xCmd、布尔状态xSts。整页交付及既有C验证要求保持，旧发布标签和包不变。
+**当前开发稿：1.1.4-dev｜开发中，无新GitHub Release。** 只实现明确需求，不擅加保护、诊断、联锁和运行门槛；默认英文变量与中文注释，命令xCmd、布尔状态xSts。DONE遵循触发输入时序约定。C仿真只在当前任务明确要求时进行；其他情况按需求交付ST并静态核对，旧发布标签和包不变。网页插件须等用户明确要求后才同步。
 
 [下载 1.1](https://github.com/ytzha/plc-st-pages/releases/tag/v1.1.0) · [继续开发](https://github.com/ytzha/plc-st-pages/tree/develop/1.1) · [固定的 1.0 归档](https://github.com/ytzha/plc-st-pages/releases/tag/v1.0.0)
 
@@ -28,9 +28,9 @@
 
 C验证和PLC功能分开；日志、故障注入及观察字段不进入PLC接口。此次规则验收采用离线输出演练，不把它记为C执行或目标IDE编译。具体规则见Skill正文及references。
 
-## 1.1 新增：C 仿真先行
+## 1.1.3-dev：C 仿真需要当前任务明确要求
 
-新增运行功能，以及状态流程、触发/握手、时序、核心公式、数组处理等较大逻辑改动自动触发。纯注释、命名和无行为变化的排版不触发。
+默认不进行C仿真。只有用户在当前任务明确要求C仿真时，才可以编写、编译或运行C模型。不能从逻辑复杂、技能流程建议、验证需要、工具可用、其他任务授权或历史偏好推断授权。没有明确要求时，按用户描述完成ST并做静态核对，说明实际检查范围；不把静态核对表述为C仿真、IDE编译或PLC验证。
 
 1. 明确输入、输出、关键状态、启动/复位、任务周期、类型、单位和外部 FB 合约，并列出允许改变的行为。
 2. 建立改后 C 模型；修改已有功能时保留原逻辑参照。测试预期来自需求和原行为，实际编译运行正常、边界、长序列以及需求或旧逻辑涉及的故障、停止/复位、重启场景，不因此增加PLC功能。
@@ -40,15 +40,19 @@ C验证和PLC功能分开；日志、故障注入及观察字段不进入PLC接�
 
 首版建模范围为改动逻辑及必要依赖，支持单任务周期扫描。跨任务共享或关键接口未知时先补齐模型条件，不用假定反馈声称通过。
 
+## 1.1.4-dev：DONE 与触发输入的时序
+
+对于新建或本次修改、且接口采用触发输入与DONE完成输出的FB，完成所在扫描触发为TRUE时，DONE置TRUE并保持到触发变FALSE；触发变FALSE的扫描中DONE也变FALSE。完成所在扫描触发已为FALSE时，DONE仅输出一个扫描周期。此约定不改变触发输入语义、不增加引脚或解锁流程；外部库FB遵循目标版本的真实接口合约。
+
 详细步骤见 [C 建模与验证指南](plc-st-pages/references/c-simulation.md)；命名和布局见 [示例](plc-st-pages/references/style-examples.md)，PLC 行为核对见 [自查参考](plc-st-pages/references/plc-review.md)。
 
 ## 安装
 
 ### ChatGPT 网页版
 
-已通过Plugin Creator在用户账号创建 **[PLC-st-pages 私有个人插件](https://chatgpt.com/plugins/plugins_6ad4c233acac8191a1737ccf8e09f838)**。原插件已更新至1.1.2-dev，六份修改文件云端回读一致；本机个人安装、已安装插件缓存与源文件30项哈希相同。已有此插件时直接刷新后使用，不重复创建；真实网页调用及C/IDE执行尚未验。账号插件标识与验证状态见 [记录](chatgpt/ACCOUNT_PLUGIN.json)。
+已通过Plugin Creator创建 **[PLC-st-pages 私有个人插件](https://chatgpt.com/plugins/plugins_6ad4c233acac8191a1737ccf8e09f838)**；网页端当前保留1.1.3-dev，云端回读情况见 [记录](chatgpt/ACCOUNT_PLUGIN.json)。本地个人安装和GitHub开发稿已推进至1.1.4-dev；按用户要求，网页插件等用户明确提出同步时再更新。真实网页调用及C/IDE执行尚未验。
 
-新增由同一份Skill生成的网页兼容插件包，当前为 **1.1.2-dev，开发中**。在网页通过Plugin Creator创建个人插件，或由工作区管理员从GitHub导入；没有创建入口时可使用同规则的ChatGPT项目资料。步骤见 [网页使用说明](chatgpt/README.md)，创建请求见 [创建文本](chatgpt/CREATE_IN_CHATGPT.md)。
+新增由同一份Skill生成的网页兼容插件包，当前为 **1.1.4-dev，开发中**。这是待用户明确要求时才更新网页插件的本地包，不代表网页已同步。在网页通过Plugin Creator创建个人插件，或由工作区管理员从GitHub导入；没有创建入口时可使用同规则的ChatGPT项目资料。步骤见 [网页使用说明](chatgpt/README.md)，创建请求见 [创建文本](chatgpt/CREATE_IN_CHATGPT.md)。
 
 插件源在`plugins/plc-st-pages/`，目录清单在`.agents/plugins/marketplace.json`；从GitHub导入时须指定 **develop/1.1**，main仍为1.0归档。运行`python tools/build_chatgpt_package.py`生成ZIP，`--check`检查源文件、生成副本及ZIP一致。构建不安装账号插件，也不创建Release。
 
@@ -67,7 +71,7 @@ ZIP 内的 README、release-manifest.json 和 SHA256SUMS 是说明及校验材�
 ```text
 $plc-st-pages
 请修改 Application.PRG_Main.actRun。下面是完整父 POU 声明、完整 Action 实现、目标软件/库版本和功能需求。
-请按整页覆盖方式交付；涉及较大逻辑改动时先做 C 仿真和独立 ST 回读。
+请按整页覆盖方式交付；只有我在本任务明确要求时才做 C 仿真，否则只做 ST 静态核对。
 ```
 
 安装后在新聊天中确认 Skill 可用。提供修改已有页所需的完整源码和必要依赖；新对象可依据完整需求创建，不把片段拼成假定的完整旧页。
@@ -90,7 +94,9 @@ python "plc-st-pages/scripts/run_acceptance.py" --output "C:/PLC-Sim/acceptance"
 
 | 项目 | 当前结果 |
 | --- | --- |
-| 当前Skill格式与同源安装 | 通过，个人/插件缓存/仓库源/生成包30文件一致 |
+| 当前Skill源、个人安装与项目草稿 | Skill文件30/30哈希一致；项目草稿另保留1个既有Python缓存文件 |
+| Skill格式检查 | YAML frontmatter人工检查；quick_validate.py因环境缺少PyYAML未能运行 |
+| 网页兼容包 | 36个文件构建及可复建检查通过；网页插件保持1.1.3-dev |
 | 1.1.2-dev最简行为规则 | 六类独立输出经主代理回读审查通过；无新增C执行或IDE验证 |
 | 1.1.1-dev规则输出演练 | 五类离线接口与处理方案审查通过；不是C执行、目标IDE编译或PLC验证 |
 | 通用主 C 模型与原行为回归 | 实际编译运行，55,971 项断言通过 |
@@ -102,11 +108,12 @@ python "plc-st-pages/scripts/run_acceptance.py" --output "C:/PLC-Sim/acceptance"
 
 独立性来自真实隔离上下文与材料审查，证明 JSON 和哈希只能核对记录与当前文件。固定通用样例复跑复用字节一致的已审查回读模型，不声称每次重新独立生成。C 通过不等于 ST 已在目标 IDE 编译，也不证明真实 PLC 的执行时间或设备行为。
 
-本次1.1.2-dev修改规则、命名示例及说明；C运行器、模型和场景保持既有内容，没有重跑无关C验收。表中C数据来自固定1.1.0样例，不代表本次离线规则演练或目标IDE已经编译通过。
+本次1.1.4-dev增加DONE触发时序规则；C运行器、模型和场景保持既有内容，不运行C仿真。表中C数据来自固定1.1.0样例，不代表本次规则修订或目标IDE已经编译通过。
 
 ## 版本与后续开发
 
 - 1.1.2-dev：默认只实现明确需求，状态与CMD分离，不擅加保护/门槛；英文变量中文注释，保留整页和C验证。替代1.1.1-dev中默认保留/添加必要保护的笼统表述；当前文件清单见development-manifest.json。
+- 1.1.4-dev：定义自编/本次修改FB的DONE保持与单周期脉冲时序，并明确外部库合约优先；网页同步须用户明确要求。当前文件清单见development-manifest.json。
 - v1.1.0：已发布的开发中快照，GitHub 标记为预发布。发布文件 SHA-256 见 [清单](https://github.com/ytzha/plc-st-pages/blob/v1.1.0/releases/v1.1.0-manifest.json)；下载包内同一清单名为 release-manifest.json。
 - develop/1.1：继续真实页面试用、兼容性核对和反馈修正。当前重点是目标 IDE 编译及真实接口验证，不扩展未明确的跨任务模型。
 - v1.0.0：保持原 inoproshop-st-pages 四文件快照、标签及下载包不变；main 保留该历史归档，当前 1.1 README 位于开发分支及发布快照。
