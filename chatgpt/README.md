@@ -1,6 +1,6 @@
 # PLC-st-pages 网页兼容包
 
-版本：**1.1.1-dev，开发中**。由仓库中同一份plc-st-pages生成，没有另起一套PLC规则。本包只包含Skill、通用C工具和使用说明，未创建新的GitHub Release。
+版本：**1.1.2-dev，开发中**。由仓库中同一份plc-st-pages生成，没有另起一套PLC规则。本包只包含Skill、通用C工具和使用说明，未创建新的GitHub Release。
 
 ## 网页使用：先走个人插件
 

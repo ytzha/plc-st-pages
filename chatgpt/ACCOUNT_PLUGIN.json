@@ -1,19 +1,28 @@
 {
   "display_name": "PLC-st-pages",
-  "version": "1.1.1-dev",
+  "version": "1.1.2-dev",
   "plugin_id": "plugins_6ad4c233acac8191a1737ccf8e09f838",
   "plugin_url": "https://chatgpt.com/plugins/plugins_6ad4c233acac8191a1737ccf8e09f838",
-  "release_id": "pluginrel_6ad4c236098c81918fcb704ccfcf6b72",
+  "release_id": "pluginrel_6ad85a502abc81919f4a29652790788b",
   "scope": "USER",
   "discoverability": "PRIVATE",
   "created_date": "2026-10-18",
-  "uploaded_zip_sha256": "937358513145ac3c665de612bb6e2d4e5377afdf4c4fe665673aaf3f402b7782",
-  "downloaded_platform_archive_sha256": "49939d1156bb128570f9e1277bc96db2e79285a84962095ddca5cb7d78754f7a",
+  "uploaded_zip_sha256": "7af8b2dd5e556df792ea07d61ef02ef71e6c93fcfd27bf4a6445125bcfea2d2f",
   "skill_files_verified_from_archive": 30,
   "platform_stored_files": 37,
   "platform_generated_compatibility_manifest": true,
-  "installation": "not_confirmed",
+  "installation": "confirmed_local_cache_1.1.2-dev",
   "web_invocation": "not_performed",
   "cloud_c_execution": "not_performed",
-  "independent_web_readback": "not_performed"
+  "independent_web_readback": "not_performed",
+  "previous_release": {
+    "version": "1.1.1-dev",
+    "release_id": "pluginrel_6ad4c236098c81918fcb704ccfcf6b72",
+    "uploaded_zip_sha256": "937358513145ac3c665de612bb6e2d4e5377afdf4c4fe665673aaf3f402b7782",
+    "downloaded_platform_archive_sha256": "49939d1156bb128570f9e1277bc96db2e79285a84962095ddca5cb7d78754f7a"
+  },
+  "updated_date": "2026-10-21",
+  "local_cache_files_sha256_matched": 30,
+  "updated_files_remote_readback_matched": 6,
+  "all_remote_skill_hashes_registered": 30
 }

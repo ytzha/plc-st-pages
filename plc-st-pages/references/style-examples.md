@@ -1,87 +1,69 @@
 # 命名与布局参考
 
-1.0的只读风格参考：用户提供的 `弹簧机_2601012_3_框架.xml`（2026-10-13）。选取 `Main/Unit00/EM02_出簧/prg_EM02_Logic` 的 `ACT1002_凸轮衔接`、`act02_Cyclic`，以及 `EM00_虚主轴/prg_EM00_Logic/act11_Production` 的紧凑布局。样本有通用框架及迁移内容，无法仅凭导出确定每页作者；用户明确选择的约 120 列软换行、新页 Tab、英文新变量中文注释优先。
+1.0的只读风格样本为弹簧机工程的ACT1002_凸轮衔接、act02_Cyclic及act11_Production，只沿用紧凑公式和页面布局。2026-10-21用户最新约定覆盖旧默认：新增变量默认英文、声明加中文注释；控制命令用xCmd，布尔状态用xSts，设定值按真实类型和用途命名。旧中英文名称不批量改动。
 
-1.1沿用这些命名和布局偏好，平台范围扩为通用PLC ST。以下块头、声明和FB参数写法属于样本的InoProShop/CODESYS式语法，不能直接作为其他厂商的编译模板；按目标平台实际块结构、局部变量访问前缀和接口调整。
+下面使用InoProShop/CODESYS分区ST语法示意，其他平台按真实编辑区域调整。例子不是通用设备协议，也未作本次C执行或目标IDE编译验证；它说明交付与排版，不能代替任务的完整源码和真实协议。
 
-下面例子只说明命名和排版，不构成弹簧机算法，也不授权运行。实际修改任务须交付完整页面，不以这些片段代替原页。
+## 命名与最简通信示例
 
-## 命名与声明
+仅假定本例已经确认：Stop优先于Run，Stop控制字为2、Run为1、无命令为0；状态bit0反馈运行、bit3反馈故障；设定值两端单位完全相同。实际设备不同或未给这些约定时先核实，不能复制本例常数当成协议。
 
-既有项目中可见 `i线号`、`li当前主虚轴周期数`、`rtg凸轮点生成触发`、`ton标志位复位`、`fbFitDiameter` 等。全新声明可写为：
+对象FB_CommMap的完整声明区：
 
 ```iecst
-PROGRAM prg示例
-VAR
-	x启动请求		: BOOL;
-	i执行步骤		: INT := 0;
-	rtg启动			: R_TRIG;
-	fTargetPosition	: LREAL; // 目标位置，单位 mm
-	xPositionValid	: BOOL;  // 目标位置计算有效
+FUNCTION_BLOCK FB_CommMap
+VAR_INPUT
+	xCmdRun			: BOOL; // 运行命令
+	xCmdStop		: BOOL; // 停止命令
+	uiSetFrequency	: UINT; // 频率设定值，按已确认的同单位接口传递
+	wStatusWord		: WORD; // 设备状态字
+END_VAR
+VAR_OUTPUT
+	wControlWord	: WORD; // 命令映射生成的控制字
+	uiOutputFrequency : UINT; // 直接传递的频率设定值
+	xStsRunning		: BOOL; // 状态bit0，反馈运行
+	xStsFault		: BOOL; // 状态bit3，反馈故障
 END_VAR
 ```
 
-这是InoProShop式完整声明区示例。分区实现另给代码块，此平台Action不复制该头部和 `VAR` 区；单源码页编辑器则按实际页面给完整块，不套用分区规则。
-
-中英文可以在同页共存。英文注释集中在新增/修改的声明处；注释说明用途，不只翻译前缀。样本的 `rA : LREAL`、结构数组的 `ar` 前缀等不一致应保留旧名，但不能据此推断其他变量类型。
-
-## 短表达式完整一行
-
-以下索引公式来自 `ACT1002_凸轮衔接`，仅整理少量空格：
+同一对象的完整实现区：
 
 ```iecst
-i索引_当前凸轮 := LIMIT(0, EM2.stSts.i当前生产线号 - 1, 1) * 10 + EM2.stSts.i当前生产弹簧号;
-i索引_下个凸轮 := LIMIT(0, EM2.stSts.i下个生产线号 - 1, 1) * 10 + EM2.stSts.i下个生产弹簧号;
-```
-
-不要把 `LIMIT`、乘法和加法分别拆成一行。公式中的边界和业务常数只属于原工程。
-
-较长公式可以保留赋值起始与首项，在完整运算项间续行；不要单独拆出外层括号：
-
-```iecst
-fResult := (0.000025 * fInput * fInput * fInput * fInput + 0.0012 * fInput * fInput * fInput
-	- 0.0345 * fInput * fInput + 1.789 * fInput + 2.5) * fGain + fOffset;
-```
-
-这是排版示例，系数不属于本工程的默认算法。
-
-短调用省略未用输出参数，不造空绑定：
-
-```iecst
-rtg启动(CLK := x启动请求);
-ton等待(IN := x等待条件, PT := T#500MS);
-```
-
-这里不规定调用属于哪个状态；实际调用位置由扫描和复位需求决定。
-
-## 长条件与分组
-
-先保留有意义的完整条件，确实过长再沿逻辑边界换行：
-
-```iecst
-IF x允许生产 AND x轴已上电 AND NOT x轴故障 AND (i执行步骤 = 10 OR i执行步骤 = 20) THEN
-	x允许动作 := TRUE;
+IF xCmdStop THEN
+	wControlWord := 16#0002;
+ELSIF xCmdRun THEN
+	wControlWord := 16#0001;
+ELSE
+	wControlWord := 16#0000;
 END_IF
+
+uiOutputFrequency := uiSetFrequency;
+xStsRunning := (wStatusWord AND 16#0001) <> 0;
+xStsFault := (wStatusWord AND 16#0008) <> 0;
 ```
 
-较长的跨模块条件可排成：
+状态只反馈，没有Enable、就绪门槛、限幅、定时或解锁步骤。Stop优先级及无命令为0是本例明示合约，不是其他任务的强制默认。中文注释解释声明用途，不在每次引用处重复。
+
+分区实现不重复FB头部或VAR；Action新增变量属于父POU。合并源码编辑器应交付完整单块。旧工程名称与缩进保持，只对新增声明应用当前命名默认。
+
+## 紧凑表达式
+
+短表达式、短调用尽量一行。约120显示列是软参考，超长时按完整运算项续行，保留优先级，不单独放开括号或结尾括号：
 
 ```iecst
-IF EM2.stSts.x已解耦Flag
-	AND EM3.stSts.x已解耦Flag
-	AND EM5.stSts.x已解耦Flag THEN
-	EM0.stSTS.x允许解耦Flag := FALSE;
-END_IF
+lrResult := (0.000025 * lrInput * lrInput * lrInput * lrInput + 0.0012 * lrInput * lrInput * lrInput
+	- 0.0345 * lrInput * lrInput + 1.789 * lrInput + 2.5) * lrGain + lrOffset;
 ```
 
-这是格式片段，不代表该操作应该在别的任务中发生。不要为凑列数拆开点号成员、函数名或短乘除项。
+这里只示意换行，不把系数、LIMIT、滤波、上升沿或等待定时器变成新功能模板；是否需要由本次需求和真实接口决定。
 
-## 步骤说明与页面边界
+长状态表达式也按完整逻辑项换行，解析结果不自动接入命令条件：
 
-`CASE` 的数值步骤可在标签后就近说明用途，块内采用 Tab 缩进。具体状态值、跳转顺序和停止优先级必须来自本次任务及现有逻辑，不套用示例状态机。
+```iecst
+xStsAnyActive := ModuleA.xStsActive OR ModuleB.xStsActive OR ModuleC.xStsActive
+	OR ModuleD.xStsActive OR ModuleE.xStsActive;
+```
 
-交付页标题放在围栏外，例如：
+## 页面边界
 
-**对象：Device/Plc Logic/Application/Main/Unit00/EM02_出簧/prg_EM02_Logic/ACT/ACT1002_凸轮衔接｜区域：实现区｜粘贴：全选覆盖**
-
-上述路径只是参考工程示例，实际标题由用户目标工程确定。不要把路径、粘贴步骤或“其它代码保持”塞进源码块。分区编辑器的声明不变时可在块外说明，无需重复粘贴；合并源码页仍须保留完整声明。
+每块之外写“对象：完整工程路径｜区域：声明区/实现区｜粘贴：全选覆盖”。路径以真实工程为准，不把操作说明放入代码。修改实现给完整实现，声明变化给完整声明；没有变化的声明可在块外说明无需改动，不输出省略代码。
