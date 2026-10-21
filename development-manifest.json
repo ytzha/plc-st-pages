@@ -98,7 +98,7 @@
       "cases": 6,
       "installed_source_repo_plugin_cache_files_equal": 30,
       "plugin_updated": "1.1.3-dev",
-      "remote_changed_files_readback_equal": 6,
+      "remote_changed_files_readback_equal": 8,
       "remote_release_id": "pluginrel_6ad860da30a48191acbcd83d011a4884",
       "independent_generator_final_status": "usage_limit_after_all_six_answers_written; parent_review_completed"
     },
