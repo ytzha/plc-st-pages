@@ -1,5 +1,5 @@
 interface:
   display_name: "PLC-st-pages"
-  short_description: "C仿真仅按当前任务明确要求；其余交付ST并静态核对"
+  short_description: "最简整页交付ST并静态核对；仿真实现保留，功能暂时屏蔽"
 policy:
   allow_implicit_invocation: true

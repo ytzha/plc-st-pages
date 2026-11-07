@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "toolchain_lock": "toolchain.json",
+  "dialect": "codesys",
+  "period_ms": 10,
+  "period_basis": "通用验收合约规定10ms；实际项目必须取自工程",
+  "sources": [
+    {
+      "role": "business",
+      "program_pages": {
+        "declaration": "final/parent_decl.st",
+        "body": "final/parent_body.st"
+      },
+      "actions": {
+        "actRecord": "final/actRecord.st"
+      }
+    }
+  ],
+  "final_st": [
+    "final/parent_decl.st",
+    "final/parent_body.st",
+    "final/actRecord.st"
+  ],
+  "mapping": "mapping.md",
+  "cases": [
+    {
+      "name": "parent_scope_and_order",
+      "driver": {
+        "declarations": "tests/declarations.st",
+        "before": "tests/before.st",
+        "after": "tests/after.st"
+      },
+      "scans": 4,
+      "scan_counter": "Process.scan",
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Process.iBefore": 0,
+            "Process.iActionResult": 2,
+            "Process.iAfter": 11,
+            "Process.iStep": 100
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Process.iBefore": 11,
+            "Process.iActionResult": 26,
+            "Process.iAfter": 23,
+            "Process.iStep": 200
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Process.iBefore": 23,
+            "Process.iActionResult": 52,
+            "Process.iAfter": 36,
+            "Process.iStep": 0
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Process.iBefore": 36,
+            "Process.iActionResult": 74,
+            "Process.iAfter": 47,
+            "Process.iStep": 100
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -597,4 +597,6 @@ def main():
 
 
 if __name__ == "__main__":
+    from simulation_policy import require_simulation_enabled
+    require_simulation_enabled()
     sys.exit(main())

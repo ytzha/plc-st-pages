@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "toolchain_lock": "toolchain.json",
+  "dialect": "codesys",
+  "period_ms": 10,
+  "period_basis": "通用验收合约规定10ms；实际项目必须取自工程",
+  "sources": [
+    {
+      "path": "final/sequence.st",
+      "role": "business"
+    }
+  ],
+  "final_st": [
+    "final/sequence.st"
+  ],
+  "mapping": "mapping.md",
+  "contracts": [
+    "contracts.md"
+  ],
+  "cases": [
+    {
+      "name": "held_and_retrigger",
+      "driver": "tests/held.st",
+      "scans": 12,
+      "scan_counter": "Test.scan",
+      "entry_bindings": [
+        {
+          "pou": "FB_DelayedCopy",
+          "instance": "uut"
+        }
+      ],
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Test.xDone": true,
+            "Test.iResult": 7,
+            "Test.iObservedStep": 200
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Test.xDone": true,
+            "Test.iResult": 7,
+            "Test.iObservedStep": 200
+          }
+        },
+        {
+          "scan": 6,
+          "values": {
+            "Test.xDone": true,
+            "Test.iResult": 7,
+            "Test.iObservedStep": 200
+          }
+        },
+        {
+          "scan": 7,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 7,
+            "Test.iObservedStep": 0
+          }
+        },
+        {
+          "scan": 8,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 7,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 9,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 7,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 10,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 7,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 11,
+          "values": {
+            "Test.xDone": true,
+            "Test.iResult": 9,
+            "Test.iObservedStep": 200
+          }
+        },
+        {
+          "scan": 12,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 9,
+            "Test.iObservedStep": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "released_before_done",
+      "driver": "tests/pulse.st",
+      "scans": 6,
+      "scan_counter": "Test.scan",
+      "entry_bindings": [
+        {
+          "pou": "FB_DelayedCopy",
+          "instance": "uut"
+        }
+      ],
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Test.xDone": true,
+            "Test.iResult": 17,
+            "Test.iObservedStep": 200
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 17,
+            "Test.iObservedStep": 0
+          }
+        },
+        {
+          "scan": 6,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 17,
+            "Test.iObservedStep": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "reset_and_restart",
+      "driver": "tests/reset.st",
+      "scans": 9,
+      "scan_counter": "Test.scan",
+      "entry_bindings": [
+        {
+          "pou": "FB_DelayedCopy",
+          "instance": "uut"
+        }
+      ],
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 0
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 6,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 0,
+            "Test.iObservedStep": 100
+          }
+        },
+        {
+          "scan": 7,
+          "values": {
+            "Test.xDone": true,
+            "Test.iResult": 23,
+            "Test.iObservedStep": 200
+          }
+        },
+        {
+          "scan": 8,
+          "values": {
+            "Test.xDone": true,
+            "Test.iResult": 23,
+            "Test.iObservedStep": 200
+          }
+        },
+        {
+          "scan": 9,
+          "values": {
+            "Test.xDone": false,
+            "Test.iResult": 23,
+            "Test.iObservedStep": 0
+          }
+        }
+      ]
+    }
+  ]
+}

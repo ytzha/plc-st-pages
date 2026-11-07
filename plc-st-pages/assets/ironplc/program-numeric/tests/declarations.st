@@ -1,0 +1,1 @@
+VAR scan:DINT; END_VAR

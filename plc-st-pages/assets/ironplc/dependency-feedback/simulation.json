@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "toolchain_lock": "toolchain.json",
+  "dialect": "codesys",
+  "period_ms": 10,
+  "period_basis": "通用验收合约规定10ms；实际项目必须取自工程",
+  "sources": [
+    {
+      "path": "contracts/device_mock.st",
+      "role": "contract"
+    },
+    {
+      "path": "final/transfer.st",
+      "role": "business"
+    }
+  ],
+  "final_st": [
+    "final/transfer.st"
+  ],
+  "mapping": "mapping.md",
+  "contracts": [
+    "contracts.md"
+  ],
+  "cases": [
+    {
+      "name": "delayed_device",
+      "driver": "tests/normal.st",
+      "scans": 6,
+      "scan_counter": "Test.scan",
+      "entry_bindings": [
+        {
+          "pou": "FB_Transfer",
+          "instance": "uut"
+        }
+      ],
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": true
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": true
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": true
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Test.xDone": true,
+            "Test.xFailed": false,
+            "Test.xExecute": false
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": false
+          }
+        },
+        {
+          "scan": 6,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "injected_device_fault",
+      "driver": "tests/fault.st",
+      "scans": 5,
+      "scan_counter": "Test.scan",
+      "entry_bindings": [
+        {
+          "pou": "FB_Transfer",
+          "instance": "uut"
+        }
+      ],
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": true
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": true
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": true,
+            "Test.xExecute": false
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": false
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "existing_stop_then_restart",
+      "driver": "tests/stop_restart.st",
+      "scans": 8,
+      "scan_counter": "Test.scan",
+      "entry_bindings": [
+        {
+          "pou": "FB_Transfer",
+          "instance": "uut"
+        }
+      ],
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": true
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": false
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": false
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": true
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": true
+          }
+        },
+        {
+          "scan": 6,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": true
+          }
+        },
+        {
+          "scan": 7,
+          "values": {
+            "Test.xDone": true,
+            "Test.xFailed": false,
+            "Test.xExecute": false
+          }
+        },
+        {
+          "scan": 8,
+          "values": {
+            "Test.xDone": false,
+            "Test.xFailed": false,
+            "Test.xExecute": false
+          }
+        }
+      ]
+    }
+  ]
+}

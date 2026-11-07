@@ -1,0 +1,1 @@
+iActionResult := iValue * 2;

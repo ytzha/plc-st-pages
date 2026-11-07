@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "toolchain_lock": "toolchain.json",
+  "dialect": "codesys",
+  "period_ms": 10,
+  "period_basis": "通用验收合约10ms",
+  "sources": [
+    {
+      "role": "business",
+      "program_pages": {
+        "declaration": "final/declaration.st",
+        "body": "final/body.st"
+      }
+    }
+  ],
+  "final_st": [
+    "final/declaration.st",
+    "final/body.st"
+  ],
+  "mapping": "mapping.md",
+  "cases": [
+    {
+      "name": "ton_and_edges",
+      "driver": {
+        "declarations": "tests/declarations.st",
+        "before": "tests/before.st",
+        "after": "tests/after.st"
+      },
+      "scans": 8,
+      "scan_counter": "Timing.scan",
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Timing.xDone": false,
+            "Timing.iCount": 0,
+            "Timing.tObserved": "T#0ms"
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Timing.xDone": false,
+            "Timing.iCount": 1,
+            "Timing.tObserved": "T#0ms"
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Timing.xDone": false,
+            "Timing.iCount": 1,
+            "Timing.tObserved": "T#10ms"
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Timing.xDone": true,
+            "Timing.iCount": 1,
+            "Timing.tObserved": "T#20ms"
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Timing.xDone": true,
+            "Timing.iCount": 2,
+            "Timing.tObserved": "T#20ms"
+          }
+        },
+        {
+          "scan": 6,
+          "values": {
+            "Timing.xDone": false,
+            "Timing.iCount": 2,
+            "Timing.tObserved": "T#0ms"
+          }
+        },
+        {
+          "scan": 7,
+          "values": {
+            "Timing.xDone": false,
+            "Timing.iCount": 3,
+            "Timing.tObserved": "T#0ms"
+          }
+        },
+        {
+          "scan": 8,
+          "values": {
+            "Timing.xDone": false,
+            "Timing.iCount": 0,
+            "Timing.tObserved": "T#0ms"
+          }
+        }
+      ]
+    }
+  ]
+}

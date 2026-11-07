@@ -1,0 +1,8 @@
+# 明确的验收接口合约
+
+此样例不是汇川库实现。FB_Device为独立ST替身，只证明FB_Transfer在此合约下的调用逻辑。
+Device持续Execute的第三次调用才给Done；Execute为FALSE的实际调用清计数、Done与Error；测试全局gTestFault可使当次Error=TRUE且不完成。
+业务传送FB明确需求含Start、Stop、Done和Failed。停止在当前调用取消动作、清状态；并非技能默认给其他FB添加这些引脚。
+传送FB先读上次Device反馈，再实际调用Device，所以第3扫Device内部Done、第4扫传送完成且撤销Execute。不得把反馈挪到同扫描提前消费。
+正常场景4扫完成、5扫撤销外部Start；故障场景2扫DeviceError、3扫传送Failed、4扫返回待命；停止场景2扫取消，4扫重新启动，7扫完成。
+故障注入只在contracts/device_mock.st的测试全局变量及测试PROGRAM，不进入final/transfer.st业务接口。

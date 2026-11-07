@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "toolchain_lock": "toolchain.json",
+  "dialect": "codesys",
+  "period_ms": 10,
+  "period_basis": "通用验收合约规定10ms；实际项目必须取自工程",
+  "sources": [
+    {
+      "role": "contract",
+      "path": "contracts/device_mock.st"
+    },
+    {
+      "role": "business",
+      "program_pages": {
+        "declaration": "final/declaration.st",
+        "body": "final/body.st"
+      }
+    }
+  ],
+  "final_st": [
+    "final/declaration.st",
+    "final/body.st"
+  ],
+  "mapping": "mapping.md",
+  "contracts": [
+    "contracts.md"
+  ],
+  "cases": [
+    {
+      "name": "delayed_device",
+      "driver": {
+        "declarations": "tests/declarations.st",
+        "before": "tests/normal_before.st",
+        "after": "tests/after.st"
+      },
+      "scans": 6,
+      "scan_counter": "Transfer.scan",
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": true
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": true
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": true
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Transfer.xDone": true,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": false
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": false
+          }
+        },
+        {
+          "scan": 6,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "injected_device_fault",
+      "driver": {
+        "declarations": "tests/declarations.st",
+        "before": "tests/fault_before.st",
+        "after": "tests/after.st"
+      },
+      "scans": 5,
+      "scan_counter": "Transfer.scan",
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": true
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": true
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": true,
+            "Transfer.xCmdExecute": false
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": false
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "existing_stop_then_restart",
+      "driver": {
+        "declarations": "tests/declarations.st",
+        "before": "tests/stop_restart_before.st",
+        "after": "tests/after.st"
+      },
+      "scans": 8,
+      "scan_counter": "Transfer.scan",
+      "expected": [
+        {
+          "scan": 1,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": true
+          }
+        },
+        {
+          "scan": 2,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": false
+          }
+        },
+        {
+          "scan": 3,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": false
+          }
+        },
+        {
+          "scan": 4,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": true
+          }
+        },
+        {
+          "scan": 5,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": true
+          }
+        },
+        {
+          "scan": 6,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": true
+          }
+        },
+        {
+          "scan": 7,
+          "values": {
+            "Transfer.xDone": true,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": false
+          }
+        },
+        {
+          "scan": 8,
+          "values": {
+            "Transfer.xDone": false,
+            "Transfer.xFailed": false,
+            "Transfer.xCmdExecute": false
+          }
+        }
+      ]
+    }
+  ]
+}
