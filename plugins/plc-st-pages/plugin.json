@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "plc-st-pages",
-  "version": "1.1.4-dev",
-  "description": "按明确需求交付完整PLC ST页面；仅在当前任务明确要求时编写、编译或运行C仿真，否则静态核对。",
+  "version": "1.1.12-dev",
+  "description": "编写 PLC ST 前先对齐思路，优先复用现有工程对象，按需求交付完整页面并静态核对。",
   "author": {
     "name": "ytzha"
   },
@@ -10,19 +10,18 @@
   "keywords": [
     "PLC",
     "ST",
-    "IEC 61131-3",
-    "simulation"
+    "IEC 61131-3"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "PLC-st-pages",
         "shortDescription": "沿用工程风格和精简接口，交付完整ST页面",
-        "longDescription": "只按明确需求交付完整PLC ST页面，不擅加保护、联锁或运行门槛；状态与命令分离，默认英文变量与中文注释。自编功能块遵循DONE触发时序约定。C仿真仅在用户当前任务明确要求时进行；未要求时交付ST并静态核对。开发中。",
+        "longDescription": "编写前先对齐思路，优先复用已有程序、变量表和结构体。按明确需求交付完整 PLC ST 页面并静态核对。自编功能块遵循约定的引脚时序，状态与命令分离，默认英文变量与中文注释。",
         "developerName": "ytzha",
         "category": "Productivity",
         "defaultPrompt": [
-          "请用PLC-st-pages按明确需求最简修改完整ST页面，默认不运行C仿真；只有我在当前任务明确要求时才进行，否则静态核对。保留无关逻辑，并按DONE触发时序规则处理自编功能块。"
+          "请用PLC-st-pages修改下面的完整ST页面，保留无关逻辑，并先与我对齐编写思路。"
         ]
       }
     }

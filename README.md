@@ -2,11 +2,12 @@
 
 按目标PLC平台、软件及库版本编写ST，交付可全选覆盖的完整页面。先与用户对齐具体思路，确认后按明确需求最简实现，交付前静态核对。
 
-**当前开发版：1.1.10-dev。** GitHub开发分支为`develop/1.1`。`main`及已发布版本保留各自历史快照。
+**当前开发版：1.1.12-dev。** GitHub 开发分支为 `develop/1.1`。
 
 ## 当前规则
 
 - 编写或修改程序前，展示简短思路，提供“思路正确，按此编写”选项及自定义修改点，确认后再动笔。
+- 优先复用工程已有程序、功能块、变量、变量表和结构体。现有对象无法满足需求，或复用会明显限制后续扩展时，再新增必要对象。
 - 只实现明确需求，避免无用变量、重复判断、多层封装和预留分支；不默认增加成套引脚、许可、联锁、故障框架或复位流程。
 - 功能块沿用已约定的触发、保持和完成反馈时序，内部按功能简洁实现；用户明确要求并提供模板时才严格对齐。
 - 每块给完整对象路径、编辑区域和全选覆盖说明。声明和实现按实际编辑器分区，使用iecst；Action变量属于父POU，不用省略代替整页。
@@ -17,8 +18,6 @@
 
 ## 安装与资料
 
-安装本地开发源顶层的`plc-st-pages/`目录。`plugins/`与`chatgpt/`是独立维护的历史网页包，本次未同步，不作为本版安装源。
+本地安装使用 `plc-st-pages/`。网页版使用同一份规则，可打开[个人 ChatGPT 插件](https://chatgpt.com/plugins/plugins_6ad4c233acac8191a1737ccf8e09f838)。网页包来自 `plugins/plc-st-pages/`，其说明与打包模板位于 `chatgpt/`。
 
 参考：[功能块引脚时序](plc-st-pages/references/fb-pin-semantics.md)、[命名与布局](plc-st-pages/references/style-examples.md)、[PLC编程自查](plc-st-pages/references/plc-review.md)、[执行环境边界](plc-st-pages/references/web-execution.md)。
-
-本次同步开发分支源码；网页插件与Release独立维护。

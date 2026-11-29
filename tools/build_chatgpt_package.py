@@ -66,11 +66,8 @@ def expected_package() -> tuple[dict[str, bytes], bytes, str]:
     for name in DOCS:
         package[name] = (ROOT / "chatgpt" / name).read_bytes()
 
-    sections = ["# PLC-st-pages 规则汇编\n\n由同版本Skill源文件生成，用于ChatGPT项目资料或创建插件时阅读。\n"
-                "本文件不安装Skill，也不提供编译器；代码示例仅为参考，不是用户程序。\n"
-                "本文内参考章节可直接阅读，其他相对资源位于ZIP中的skills/plc-st-pages目录。\n"]
-    names = ["SKILL.md", "references/style-examples.md", "references/plc-review.md",
-             "references/c-simulation.md", "references/web-execution.md"]
+    sections = ["# PLC-st-pages 规则汇编\n\n由同版本 Skill 入口及参考文档生成，供 ChatGPT 项目使用。\n"]
+    names = ["SKILL.md", *sorted(name for name in source if name.startswith("references/") and name.endswith(".md"))]
     anchors = {name: "ref-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") for name in names}
     for name in names:
         def bundle_link(match):
@@ -89,14 +86,6 @@ def expected_package() -> tuple[dict[str, bytes], bytes, str]:
         "canonical_source": "plc-st-pages/", "skill_file_count": len(source),
         "skill_files_sha256": {name: digest(data) for name, data in source.items()},
         "payload_files_sha256": {name: digest(data) for name, data in sorted(package.items())},
-        "execution_status": {
-            "existing_backend": "Windows x64 / MSVC / C17",
-            "cloud_backend_added": False, "remote_execution_service_bundled": False,
-            "chatgpt_account_install": "not_performed",
-            "chatgpt_cloud_c_execution": "not_performed",
-            "chatgpt_independent_readback": "not_performed",
-            "target_ide_compile": "not_performed", "plc_machine_test": "not_performed"
-        }
     })
     catalog = json_bytes({
         "name": "ytzha-plc-tools", "interface": {"displayName": "PLC ST Pages"},
