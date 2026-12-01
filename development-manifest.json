@@ -1,16 +1,16 @@
 {
-  "version": "1.1.12-dev",
+  "version": "1.1.22-dev",
   "status": "development",
   "skill_id": "plc-st-pages",
   "display_name": "PLC-st-pages",
   "scope": "ST authoring and static review",
   "files_sha256": {
-    "agents/openai.yaml": "8723ad27646d32febd089774e243ed2bb647f161be52789f2e093efc50f0874c",
-    "references/fb-pin-semantics.md": "f04ba97301e7018aabc830bea9f6c732b02a5f33363db4a3d182c7814e6413f0",
-    "references/plc-review.md": "82f7fd3c8f4d9537f04eb069e0c4fd510fb0a2efb59bf478460ec41b657490f7",
-    "references/style-examples.md": "dffab193fb88ef677701f79ec8172a9119ef458c00e84aac94def71bb4044996",
-    "references/web-execution.md": "d77960220a4ee1aa0c2df20041f154a40490614a6c34c5b13c63ae55cc957533",
-    "SKILL.md": "a5d02857549648914cc1253cd4de8ed1194f325292b355758c9c9df63389d41a"
+    "SKILL.md": "1e72fcfafb33100d2c78c830d3a326891f02b73745b31b066999eb9e9cf51152",
+    "agents/openai.yaml": "856c3b9afa9be23a09e7170b96693c508c9ec77a392bcdb10c1cc274ec243c15",
+    "references/fb-pin-semantics.md": "4c0b68d9cea915184f0f8bb1e484b69c84fbe360352bda66aadd312e0fdc6996",
+    "references/plc-review.md": "4c61cccd9d18c2591e277cd177fc521da733763a8c2dfdd6bfa1745053a10967",
+    "references/style-examples.md": "c8319869a0c250445d0484adb3439c577162352069397434b9fc7d46b73c7291",
+    "references/web-execution.md": "d77960220a4ee1aa0c2df20041f154a40490614a6c34c5b13c63ae55cc957533"
   },
   "validation": {
     "quick_validate": "passed for project and installed Skill",
@@ -18,11 +18,11 @@
     "relative_markdown_links": "valid",
     "plc_execution": "not_performed"
   },
-  "web_plugin_updated": true,
+  "web_plugin_updated": false,
   "new_release_created": false,
   "publication": {
     "branch": "develop/1.1",
-    "version": "1.1.12-dev",
-    "scope": "current Skill source and private ChatGPT plugin"
+    "version": "1.1.22-dev",
+    "scope": "current Skill source"
   }
 }

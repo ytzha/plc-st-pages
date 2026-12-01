@@ -1,5 +1,5 @@
 interface:
   display_name: "PLC-st-pages"
-  short_description: "编写前对齐思路，按明确需求最简实现PLC ST，整页交付并静态核对"
+  short_description: "编写前对齐思路，按需求交付可点击复制的完整 .st 文件并静态核对"
 policy:
   allow_implicit_invocation: true
