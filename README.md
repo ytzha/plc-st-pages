@@ -1,12 +1,12 @@
 # PLC-st-pages
 
-**当前开发版 `1.1.23-dev`** · 分支 `develop/1.1` · [查看完整规则](plc-st-pages/SKILL.md)
+**当前开发版 `1.1.23-dev`** · 默认分支 `main` · [查看完整规则](plc-st-pages/SKILL.md)
 
 按目标 PLC 平台、软件和库版本编写或修改 ST 程序。先用简短文字和流程图对齐思路，确认后编写，静态核对后按编辑区交付可直接复制的完整 `.st` 文件。
 
 ## 安装与使用
 
-1. 下载 `develop/1.1` 分支，将仓库中的整个 `plc-st-pages/` 目录复制到 `~/.agents/skills/`。Windows 下安装后应能找到 `%USERPROFILE%\.agents\skills\plc-st-pages\SKILL.md`。
+1. [下载 main 分支 ZIP](https://github.com/ytzha/plc-st-pages/archive/refs/heads/main.zip) 并解压。将解压后的 `plc-st-pages-main/plc-st-pages/` 整个文件夹复制到 `~/.agents/skills/`。Windows 下安装后应能找到 `%USERPROFILE%\.agents\skills\plc-st-pages\SKILL.md`。
 2. 新开 Codex 会话，输入 `$plc-st-pages` 和需求。修改已有程序时，附上最新完整页面或只读工程导出。
 
 例如，`$plc-st-pages 给 HMI 增加一个生产计数显示，先查现有变量和映射，再给我看修改思路。`

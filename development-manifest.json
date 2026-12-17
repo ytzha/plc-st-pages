@@ -23,7 +23,7 @@
   "web_plugin_updated": false,
   "new_release_created": false,
   "publication": {
-    "branch": "develop/1.1",
+    "branch": "main",
     "version": "1.1.23-dev",
     "scope": "current Skill source"
   }
