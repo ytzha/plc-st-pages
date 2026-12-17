@@ -1,12 +1,19 @@
 # PLC-st-pages
 
-按目标PLC平台、软件及库版本编写ST，交付可全选覆盖的完整页面。先与用户对齐具体思路，确认后按明确需求最简实现，交付前静态核对。
+**当前开发版 `1.1.23-dev`** · 分支 `develop/1.1` · [查看完整规则](plc-st-pages/SKILL.md)
 
-**开发版 `1.1.22-dev`** 可从 GitHub 的 `develop/1.1` 分支获取。ChatGPT 网页插件当前发布版为 `1.1.12-dev`。
+按目标 PLC 平台、软件和库版本编写或修改 ST 程序。先用简短文字和流程图对齐思路，确认后编写，静态核对后按编辑区交付可直接复制的完整 `.st` 文件。
+
+## 安装与使用
+
+1. 下载 `develop/1.1` 分支，将仓库中的整个 `plc-st-pages/` 目录复制到 `~/.agents/skills/`。Windows 下安装后应能找到 `%USERPROFILE%\.agents\skills\plc-st-pages\SKILL.md`。
+2. 新开 Codex 会话，输入 `$plc-st-pages` 和需求。修改已有程序时，附上最新完整页面或只读工程导出。
+
+例如，`$plc-st-pages 给 HMI 增加一个生产计数显示，先查现有变量和映射，再给我看修改思路。`
 
 ## 当前规则
 
-- 编写前先用简短文字点明关键改动和预期结果，重点加粗，再用一张简短流程图展示实际步骤，确认后编写。
+- **HMI 或外部通信直接读写的接口变量统一放在全局变量表（GVL）**，也可使用已公开的全局结构体成员。优先沿用现有接口表、变量名、地址和映射。PLC 内部中间量按实际作用域声明。
 - 提方案前按工程路径核对已有程序、FB 实例和数据定义，依次考虑原样复用、兼容扩展和最小新增。公开映射未核实的结构保留原布局。
 - 同时考虑逻辑复杂度和变量数量。一个用途明确的变量能明显简化条件或时序时，可以新增。同样清楚时选变量更少的写法。
 - 优先从现有完成点直接赋值或传递一个完成标志。本次已知错误按需求直接修正，额外防护以明确需求或已查实的严重后果为依据，尽量只补必要一处。
@@ -17,8 +24,9 @@
 - 核对扫描顺序、真实库接口、数值/单位、数组/内存及跨页依赖。静态核对、目标IDE编译和现场验证分别报告。
 - 工程导出只读，不生成PLCopenXML或擅自改写LD/FBD；实际工程修改和设备操作以用户授权为准。
 
-## 安装与资料
+## 参考资料
 
-本地安装使用 `plc-st-pages/`。网页版可打开[个人 ChatGPT 插件](https://chatgpt.com/plugins/plugins_6ad4c233acac8191a1737ccf8e09f838)。网页包来自 `plugins/plc-st-pages/`，其说明与打包模板位于 `chatgpt/`。
+- 编写与检查可查阅[功能块引脚时序](plc-st-pages/references/fb-pin-semantics.md)、[命名与布局](plc-st-pages/references/style-examples.md)和 [PLC 编程自查](plc-st-pages/references/plc-review.md)。
+- 在本机查找工程对象、写入 ST、另存或离线编译时，参阅 [InoProShop ScriptEngine 操作与实测](plc-st-pages/references/inoproshop-scriptengine.md)和 [V1.9.1.6 接口索引](plc-st-pages/references/inoproshop-scriptengine-api-index.md)。
 
-参考：[功能块引脚时序](plc-st-pages/references/fb-pin-semantics.md)、[命名与布局](plc-st-pages/references/style-examples.md)、[PLC编程自查](plc-st-pages/references/plc-review.md)、[执行环境边界](plc-st-pages/references/web-execution.md)。
+[个人 ChatGPT 插件](https://chatgpt.com/plugins/plugins_6ad4c233acac8191a1737ccf8e09f838)独立更新，GitHub 开发版的变更不会自动同步到网页版。详见[执行环境边界](plc-st-pages/references/web-execution.md)和[网页插件记录](chatgpt/ACCOUNT_PLUGIN.json)。

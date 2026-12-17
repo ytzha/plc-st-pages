@@ -1,28 +1,30 @@
 {
-  "version": "1.1.22-dev",
+  "version": "1.1.23-dev",
   "status": "development",
   "skill_id": "plc-st-pages",
   "display_name": "PLC-st-pages",
-  "scope": "ST authoring and static review",
+  "scope": "ST authoring, static review and InoProShop ScriptEngine references",
   "files_sha256": {
-    "SKILL.md": "1e72fcfafb33100d2c78c830d3a326891f02b73745b31b066999eb9e9cf51152",
+    "SKILL.md": "1b095b173d9f1510f2bceb997c604fc0b21667b34595cf32ac7852e77f1737cf",
     "agents/openai.yaml": "856c3b9afa9be23a09e7170b96693c508c9ec77a392bcdb10c1cc274ec243c15",
     "references/fb-pin-semantics.md": "4c0b68d9cea915184f0f8bb1e484b69c84fbe360352bda66aadd312e0fdc6996",
+    "references/inoproshop-scriptengine-api-index.md": "9309229c9df910194ebbb34f858ebac11f8a133477128de3825446b413fbc76a",
+    "references/inoproshop-scriptengine.md": "ae78a05a1de354c44a80df113922361581f553b3bfc73f28d7e10975d1ef3f3e",
     "references/plc-review.md": "4c61cccd9d18c2591e277cd177fc521da733763a8c2dfdd6bfa1745053a10967",
     "references/style-examples.md": "c8319869a0c250445d0484adb3439c577162352069397434b9fc7d46b73c7291",
     "references/web-execution.md": "d77960220a4ee1aa0c2df20041f154a40490614a6c34c5b13c63ae55cc957533"
   },
   "validation": {
-    "quick_validate": "passed for project and installed Skill",
-    "three_copies_sha256_equal": true,
+    "quick_validate": "passed for project, repository and installed Skill",
     "relative_markdown_links": "valid",
-    "plc_execution": "not_performed"
+    "plc_execution": "not_performed",
+    "three_copies_sha256_equal": true
   },
   "web_plugin_updated": false,
   "new_release_created": false,
   "publication": {
     "branch": "develop/1.1",
-    "version": "1.1.22-dev",
+    "version": "1.1.23-dev",
     "scope": "current Skill source"
   }
 }
